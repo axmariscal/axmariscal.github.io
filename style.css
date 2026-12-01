@@ -656,6 +656,48 @@ html{
     font-weight: 500;
 }
 
+.career__jobs{
+    flex: 3;
+    width: auto;
+}
+
+.career__awards{
+    flex: 2;
+    width: auto;
+}
+
+.job{
+    align-items: flex-start;
+}
+
+.job__bullets{
+    margin-top: 10px;
+    padding-left: 18px;
+}
+
+.job__bullets li{
+    font-size: 13px;
+    line-height: 20px;
+    color: #4b5563;
+    margin-bottom: 6px;
+}
+
+body.dark-mode .job__bullets li{
+    color: #d1d5db;
+}
+
+.career__resume a{
+    font-size: 14px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+body.dark-mode .career__resume a{
+    color: #fff;
+}
+
 @media screen and (max-width: 1230px) {
     
     .hero__image{
@@ -755,6 +797,7 @@ html{
     .career__jobs,
     .career__awards{
         width: 100%;
+        flex: none;
     }
 
     .skills__desc{
