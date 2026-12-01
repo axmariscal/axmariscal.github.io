@@ -8,6 +8,7 @@
     <link rel="icon" type="image/png" href="assets/favicon-96x96.png" sizes="96x96" />
     <link rel="shortcut icon" href="assets/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0b0b10">
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
     <meta name="description" content="Case study: redesigning and rebuilding a 100+ page WordPress site for Associated Students, Inc. at Cal Poly Pomona, with custom components and WCAG 2.x accessibility.">
@@ -15,6 +16,7 @@
 </head>
 
 <body>
+    <script>try{if(localStorage.getItem('theme')!=='light')document.body.classList.add('dark-mode')}catch(e){document.body.classList.add('dark-mode')}</script>
 
     <nav class="navbar">
         <a href="index.html" class="navbar__logo"><i class="ri-code-s-slash-line"></i>MARISCAL</a>

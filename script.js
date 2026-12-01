@@ -2,13 +2,14 @@ document.addEventListener("DOMContentLoaded", function() {
   const dmToggle = document.getElementById("dmToggle");
   const body = document.body;
 
-  if (localStorage.getItem("theme") === "dark") {
-      body.classList.add("dark-mode");
-  }
+  // Dark is the default; only an explicit "light" choice turns it off.
+  let savedTheme = null;
+  try { savedTheme = localStorage.getItem("theme"); } catch (e) {}
+  body.classList.toggle("dark-mode", savedTheme !== "light");
 
   if (dmToggle) dmToggle.addEventListener("click", function() {
       body.classList.toggle("dark-mode");
-      localStorage.setItem("theme", body.classList.contains("dark-mode") ? "dark" : "light");
+      try { localStorage.setItem("theme", body.classList.contains("dark-mode") ? "dark" : "light"); } catch (e) {}
   });
 
   // Call updateTimezone when the DOM is fully loaded

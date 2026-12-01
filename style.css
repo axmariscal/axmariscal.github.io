@@ -1275,3 +1275,192 @@ body.dark-mode .job__info .job__company{
         padding-left: 16px;
     }
 }
+
+
+/* =========================================================
+   Neon pink dark theme (default). Light theme = no class.
+   ========================================================= */
+body.dark-mode{
+    --bg: #0b0b10;
+    --bg-alt: #101018;
+    --surface: #15151f;
+    --surface-2: #1d1d2a;
+    --line: #2a2a3d;
+    --text: #f5f5f7;
+    --muted: #a6a6ba;
+    --pink: #ff2d95;
+    --pink-soft: rgba(255, 45, 149, 0.14);
+    --pink-line: rgba(255, 45, 149, 0.4);
+    --glow: 0 0 24px rgba(255, 45, 149, 0.45);
+    background: var(--bg);
+    color: var(--text);
+}
+
+body.dark-mode a{ color: var(--text); }
+body.dark-mode ::selection{ background: var(--pink); color: #0b0b10; }
+
+/* Nav */
+body.dark-mode .navbar{ border-bottom: 1px solid var(--line); }
+body.dark-mode .navbar__link:hover,
+body.dark-mode .footer__links a:hover{ color: var(--pink); }
+body.dark-mode .navbar__logo i{ color: var(--pink); }
+body.dark-mode .navbar__menu{ background: var(--surface); }
+
+/* Buttons: neon pink primary, outlined secondary */
+body.dark-mode .btn,
+body.dark-mode .project-card .btn,
+body.dark-mode .contact .btn,
+body.dark-mode .case__actions .btn,
+body.dark-mode .navbar__actions .btn{
+    background: var(--pink);
+    border: 2px solid var(--pink);
+    color: #0b0b10;
+    font-weight: 600;
+}
+body.dark-mode .btn:hover,
+body.dark-mode .project-card .btn:hover,
+body.dark-mode .contact .btn:hover,
+body.dark-mode .navbar__actions .btn:hover{
+    background: transparent;
+    color: var(--pink);
+    border-color: var(--pink);
+    box-shadow: var(--glow);
+}
+body.dark-mode .btn--secondary,
+body.dark-mode .theme-toggle{
+    background: transparent;
+    border: 2px solid var(--line);
+    color: var(--text);
+}
+body.dark-mode .btn--secondary:hover,
+body.dark-mode .theme-toggle:hover{
+    background: transparent;
+    border-color: var(--pink);
+    color: var(--pink);
+    box-shadow: var(--glow);
+}
+body.dark-mode .project-card .btn{ border-radius: 16px 0 10px 0; border: none; }
+
+/* Hero */
+body.dark-mode .hero{
+    background:
+        radial-gradient(circle at 78% 45%, rgba(255, 45, 149, 0.20), transparent 50%),
+        radial-gradient(circle at 10% 90%, rgba(120, 60, 255, 0.10), transparent 45%);
+}
+body.dark-mode .hero__eyebrow{ color: var(--pink); }
+body.dark-mode .hero__intro h1{ color: #fff; }
+body.dark-mode .hero__intro h3{ color: var(--text); }
+body.dark-mode .hero__intro p{ color: var(--muted); }
+body.dark-mode .hero__image{
+    border: 2px solid var(--pink);
+    box-shadow: 0 0 40px rgba(255, 45, 149, 0.4), 0 0 120px rgba(255, 45, 149, 0.15);
+}
+body.dark-mode .hero__socials a{
+    border-color: var(--line);
+    color: var(--text);
+    background: var(--surface);
+}
+body.dark-mode .hero__socials a:hover{
+    background: var(--pink);
+    border-color: var(--pink);
+    color: #0b0b10;
+    box-shadow: var(--glow);
+}
+
+/* About */
+body.dark-mode .about p{ color: var(--muted); }
+
+/* Tools */
+body.dark-mode .tools{ background: var(--bg-alt); }
+body.dark-mode .tools__group{
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: none;
+}
+body.dark-mode .tools__group h4{ color: var(--pink); }
+body.dark-mode .chips li{
+    background: var(--pink-soft);
+    border: 1px solid var(--pink-line);
+    color: #ffd6ea;
+}
+
+/* Skills / stats */
+body.dark-mode .skills__desc p{ color: var(--muted); }
+body.dark-mode .skills__stats i{ color: var(--pink); }
+body.dark-mode .skill__info{
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--line);
+}
+body.dark-mode .skill__info h5{ color: var(--pink); }
+body.dark-mode .skill__info p{ color: var(--muted); }
+
+/* Projects */
+body.dark-mode .showcase{ background: var(--bg-alt); }
+body.dark-mode .showcase__header,
+body.dark-mode .category__title{ color: var(--text); border-color: var(--line); }
+body.dark-mode .category__title i{ background: var(--surface-2); color: var(--pink); box-shadow: none; }
+body.dark-mode .category__desc p{ color: var(--muted); }
+body.dark-mode .project-card{
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: none;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+body.dark-mode .project-card:hover{
+    transform: translateY(-6px);
+    border-color: var(--pink);
+    box-shadow: 0 0 30px rgba(255, 45, 149, 0.25);
+}
+body.dark-mode .project-card__image{ border-color: var(--line); }
+body.dark-mode .project-card__info h5{ color: #fff; }
+body.dark-mode .project-card__info p,
+body.dark-mode .project-card__desc{ color: var(--muted); }
+
+/* Experience / education */
+body.dark-mode .job,
+body.dark-mode .award{
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: none;
+}
+body.dark-mode .job__info h5,
+body.dark-mode .award__info h5{ color: #fff; }
+body.dark-mode .job__info .job__company{ color: var(--pink); }
+body.dark-mode .job__info p,
+body.dark-mode .award__info p{ color: var(--muted); }
+body.dark-mode .job__bullets li{ color: #d4d4e0; }
+body.dark-mode .job__bullets li::marker{ color: var(--pink); }
+body.dark-mode .job__more summary{ color: var(--pink); }
+body.dark-mode .edu__icon{ background: var(--surface-2); color: var(--pink); }
+body.dark-mode .career__resume a{ color: var(--pink); }
+
+/* Contact / footer */
+body.dark-mode .contact h5{ color: var(--pink); }
+body.dark-mode .contact h2{ color: #fff; }
+body.dark-mode .footer{ border-top: 1px solid var(--line); color: var(--muted); }
+body.dark-mode .footer__brand a{ color: #fff; }
+body.dark-mode .footer__brand p{ color: var(--muted); }
+
+/* Case study page */
+body.dark-mode .case h1{ color: #fff; }
+body.dark-mode .case h2{ color: var(--pink); }
+body.dark-mode .case__meta{ color: var(--muted); }
+body.dark-mode .case__image{ border-color: var(--line); }
+body.dark-mode .case__back{ color: var(--pink); }
+body.dark-mode .case a.case__back{ color: var(--pink); }
+
+/* Typography: bigger, tighter display type (both themes) */
+.hero__intro h1{ font-size: 68px; line-height: 70px; letter-spacing: -1.5px; font-weight: 700; }
+.about h3,
+.tools h3,
+.career h3,
+.showcase__header h3,
+.skills__desc h3{ font-weight: 500; letter-spacing: -0.5px; }
+
+@media screen and (max-width: 1230px) {
+    .hero__intro h1{ font-size: 52px; line-height: 56px; }
+}
+@media screen and (max-width: 768px) {
+    .hero__intro h1{ font-size: 40px; line-height: 44px; letter-spacing: -1px; }
+}
