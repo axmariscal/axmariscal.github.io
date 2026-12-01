@@ -1159,3 +1159,119 @@ body.dark-mode a{
         align-items: flex-start;
     }
 }
+
+
+/* Experience and education cards */
+.career{
+    gap: 60px;
+}
+
+.career__jobs,
+.career__awards{
+    gap: 24px;
+}
+
+.career h3{
+    margin-bottom: 0;
+}
+
+.job,
+.award{
+    background: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 24px;
+    gap: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+
+body.dark-mode .job,
+body.dark-mode .award{
+    background: #1f2937;
+}
+
+.job__logo{
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+}
+
+.job__info h5{
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.job__info .job__company{
+    font-size: 14px;
+    color: #1f2937;
+    font-weight: 500;
+    margin-top: 2px;
+}
+
+body.dark-mode .job__info .job__company{
+    color: #e5e7eb;
+}
+
+.job__info .job__dates{
+    font-size: 13px;
+    margin-top: 2px;
+}
+
+.job__bullets{
+    margin-top: 14px;
+    padding-left: 18px;
+}
+
+.job__bullets li{
+    font-size: 14px;
+    line-height: 22px;
+    margin-bottom: 8px;
+}
+
+.job__more{
+    margin-top: 6px;
+}
+
+.job__more summary{
+    font-size: 13px;
+    font-weight: 500;
+    color: #6b7280;
+    cursor: pointer;
+    list-style: none;
+}
+
+.job__more summary::-webkit-details-marker{
+    display: none;
+}
+
+.job__more summary::before{
+    content: "+ ";
+}
+
+.job__more[open] summary::before{
+    content: "– ";
+}
+
+.job__more[open] summary{
+    margin-bottom: -4px;
+}
+
+.award{
+    padding: 20px 24px;
+}
+
+.career__resume{
+    margin-top: 4px;
+}
+
+@media screen and (max-width: 768px) {
+    .job{
+        flex-direction: column;
+        gap: 12px;
+        padding: 20px;
+    }
+
+    .job__bullets{
+        padding-left: 16px;
+    }
+}
