@@ -13,6 +13,9 @@ document.addEventListener("DOMContentLoaded", function() {
 
   // Call updateTimezone when the DOM is fully loaded
   updateTimezone();
+  updateTime();
+  const yr = document.getElementById('year');
+  if (yr) yr.textContent = new Date().getFullYear();
   // Update the time every second
   setInterval(updateTime, 1000);
 
@@ -23,6 +26,17 @@ document.addEventListener("DOMContentLoaded", function() {
       hamburger.classList.toggle('active');
       menu.classList.toggle('active');
       document.body.classList.toggle('menu-open');
+  });
+
+  hamburger.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hamburger.click(); }
+  });
+
+  menu.querySelectorAll('a').forEach(function(link) {
+      link.addEventListener('click', function() {
+          hamburger.classList.remove('active');
+          menu.classList.remove('active');
+      });
   });
 
   // Close menu when clicking outside
@@ -50,7 +64,7 @@ function updateTimezone() {
 function updateTime() {
   const timeElement = document.getElementById("time");
   const now = new Date();
-  const timeString = now.toLocaleTimeString();
+  const timeString = now.toLocaleTimeString('en-US', { timeZone: 'America/Los_Angeles' });
 
   timeElement.textContent = timeString;
 }

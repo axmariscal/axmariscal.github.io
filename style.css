@@ -429,6 +429,32 @@ body.dark-mode .navbar__hamburger span {
     margin-bottom: 20px;
 }
 
+.project-card__image--placeholder{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e5e7eb;
+    font-size: 64px;
+    color: #6b7280;
+}
+
+.edu__icon{
+    font-size: 20px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    border-radius: 20%;
+    color: #1f2937;
+    flex-shrink: 0;
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
 .project-card__info{
     display: flex;
     align-items: center;

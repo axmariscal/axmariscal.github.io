@@ -10,30 +10,25 @@
     <link rel="shortcut icon" href="assets/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-title" content="MyWebSite" />
-    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="manifest" href="assets/site.webmanifest" />
+    <meta name="description" content="Alejandro Mariscal: Web and MarTech engineer in Los Angeles. WordPress, GTM and GA4 tracking, CRM integrations, and AI agents.">
+    <meta property="og:title" content="Alejandro Mariscal | Web & MarTech Engineer">
+    <meta property="og:description" content="WordPress, GTM and GA4 tracking, CRM integrations, and AI agents.">
+    <meta property="og:image" content="https://axmariscal.com/assets/ASIRedesign.png">
     <link rel="stylesheet" href="style.css">
-    <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js"></script>
-    <script type="text/javascript" src="script.js"></script>
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script>
-        $(document).ready(function() {
-            $("#testButton").click(function() {
-                alert("Button was clicked!");
-            });
-        });
-    </script>
+    <script src="script.js" defer></script>
 
-    <title>Professional Portfolio | Mariscal</title>
+    <title>Alejandro Mariscal | Web & MarTech Engineer</title>
 </head>
 
 <body>
 
     <nav class="navbar">
 
-        <a href="#" class="navbar__logo"><i class="ri-code-s-slash-line"></i>MARISCAL</a>
+        <a href="#home" class="navbar__logo"><i class="ri-code-s-slash-line"></i>MARISCAL</a>
 
         <!-- Add hamburger button -->
-        <div class="navbar__hamburger">
+        <div class="navbar__hamburger" role="button" tabindex="0" aria-label="Toggle menu">
             <span></span>
             <span></span>
             <span></span>
@@ -41,93 +36,92 @@
 
         <!-- Add mobile-menu class -->
         <div class="navbar__menu">
-            <a href="#" class="navbar__link">Home</a>
-            <a href="#" class="navbar__link">Projects</a>
-            <a href="#" class="navbar__link">Skills</a>
-            <a href="#" class="navbar__link">About</a>
+            <a href="#home" class="navbar__link">Home</a>
+            <a href="#projects" class="navbar__link">Projects</a>
+            <a href="#skills" class="navbar__link">Skills</a>
+            <a href="#about" class="navbar__link">About</a>
         </div>
 
         <div class="navbar__actions">
             <div class="navbar__location">
                 <i class="ri-earth-line"></i>
-                <span>Los Angeles PST - </span>
+                <span>Los Angeles - </span>
                 <span id="time"></span>
             </div>
-            <button class="btn" id="testButton">Contact</button>
+            <a href="mailto:axmariscal@me.com"><button class="btn">Contact</button></a>
             
         </div>
 
     </nav>
 
-    <section class="hero">
+    <section class="hero" id="home">
 
         <div class="hero__content">
-            <img src="assets/profile.png" alt="Profile Image" class="hero__image">
+            <img src="assets/profile.png" alt="Portrait of Alejandro Mariscal" class="hero__image">
             <h2>Hello. I am Alejandro Mariscal!</h2>
         </div>
 
         <div class="hero__intro">
-            <h3>Frontend Developer Based in Los Angeles</h3>
-            <p>Crafting intuitive and high-performance web interfaces for digital solutions.</p>
+            <h3>Web &amp; MarTech Engineer Based in Los Angeles</h3>
+            <p>WordPress, GTM and GA4 tracking, CRM integrations, and AI agents for healthcare marketing.</p>
             <div class="hero__actions">
                 <button id="dmToggle" class="btn">Toggle Dark Mode</button>
-                <button class="btn btn--secondary">See My Portfolio</button>
+                <a href="#projects"><button class="btn btn--secondary">See My Portfolio</button></a>
             </div>
             <div id ="timezone" style = "visibility: hidden;"></div>
             <div id="utc-offset" style = "visibility: hidden;"></div>
         </div>
 
         <div class="hero__socials">
-            <a href="#"><i class="ri-instagram-line"></i></a>
-            <a href="#"><i class="ri-dribbble-line"></i></a>
-            <a href="#"><i class="ri-linkedin-box-line"></i></a>
-            <a href="#"><i class="ri-youtube-line"></i></a>
+            <a href="https://www.linkedin.com/in/axmariscal/" aria-label="LinkedIn"><i class="ri-linkedin-box-line"></i></a>
+            <a href="https://github.com/axmariscal" aria-label="GitHub"><i class="ri-github-line"></i></a>
+            <a href="mailto:axmariscal@me.com" aria-label="Email"><i class="ri-mail-line"></i></a>
         </div>
 
     </section>
 
-    <section class="skills">
+    <section class="skills" id="skills">
 
         <div class="skills__desc">
-            <h3>Experienced Across Multiple Projects and Technologies</h3>
-            <p>Bringing creativity and technical proficiency to building responsive web applications and enhancing user
-                experiences.</p>
+            <h3>Five Years Across Web, Tracking, and Automation</h3>
+            <p>Building and measuring healthcare marketing sites: WordPress development, Google Tag Manager and GA4 implementation,
+                Eloqua and Salesforce integrations, and AI-assisted workflows.</p>
 
             <div class="skills__actions">
-                <a href="/game.html"></a><button class="btn">Work With Me</button>
-                <button class="btn btn--secondary">Send Email</button>
+                <a href="mailto:axmariscal@me.com"><button class="btn">Work With Me</button></a>
+                <a href="https://www.linkedin.com/in/axmariscal/"><button class="btn btn--secondary">Message on LinkedIn</button></a>
             </div>
         </div>
 
         <div class="skills__stats">
-            <i class="ri-codepen-line"></i>
+            <i class="ri-pages-line"></i>
             <div class="skill__info">
-                <h5>40+</h5>
-                <p>JavaScript Projects</p>
+                <h5>100+</h5>
+                <p>Pages Rebuilt at ASI</p>
             </div>
-            <i class="ri-reactjs-line"></i>
+            <i class="ri-bar-chart-box-line"></i>
             <div class="skill__info">
-                <h5>12+</h5>
-                <p>Remote Projects</p>
+                <h5>100s</h5>
+                <p>Client Accounts Tracked</p>
             </div>
             <div class="skill__info">
-                <h5>50+</h5>
-                <p>Codepen Projects</p>
+                <h5>100+</h5>
+                <p>Campaigns Launched</p>
             </div>
-            <i class="ri-rocket-line"></i>
+            <i class="ri-megaphone-line"></i>
             <div class="skill__info">
-                <h5>20+</h5>
-                <p>React Projects</p>
+                <h5>5+</h5>
+                <p>Years Experience</p>
             </div>
-            <i class="ri-remote-control-line"></i>
+            <i class="ri-time-line"></i>
         </div>
 
     </section>
 
-    <section class="showcase">
+    <section class="showcase" id="projects">
 
         <div class="showcase__header">
-            <h3>I Can Help You With:</h3>
+            <h3>Selected Projects</h3>
         </div>
 
         <div class="showcase_categories">
@@ -140,26 +134,26 @@
                     <div class="category__desc">
                         <p>Full-cycle development of responsive websites and mobile applications, focused on clean design, 
                             efficient functionality, and seamless user experience across all devices.</p>
-                        <a href="#"><i class="ri-share-circle-line"></i></a>
+                        
                     </div>
                 </div>
 
                 <div class="category__projects">
                     <div class="project-card">
-                        <img src="assets/ASIRedesign.png" alt="NFT Landing" class="project-card__image">
+                        <img src="assets/ASIRedesign.png" alt="ASI Cal Poly Pomona website homepage" class="project-card__image">
                         <div class="project-card__info">
                             <h5>ASI Cal Poly Pomona Redesign</h5>
-                            <p>January 2023</p>
+                            <p>2020 – 2024</p>
                         </div>
                         <p class="project-card__desc">Led the development and redesign of over 100 pages, 
-                            ensuring visual consistency and WCAG 2.x compliance. Had to analyze site analytics to improve architecture, 
-                            while designing Figma wireframes, and coding bespoke components to enhance functionality. 
+                            ensuring visual consistency and WCAG 2.x compliance. Used site analytics to improve architecture, 
+                            designed Figma wireframes, and coding bespoke components to enhance functionality. 
                             Collaborated across departments to streamline workflows, 
                             facilitated team progress in weekly meetings, and mentored new developers on best practices.</p>
-                            <a href="http://asi.cpp.edu"><button class="btn">View</button></a>
+                            <a href="https://asi.cpp.edu"><button class="btn">View</button></a>
                     </div>
                     <div class="project-card">
-                        <img src="assets/proj1.png" alt="NFT Landing" class="project-card__image">
+                        <img src="assets/proj1.png" alt="Image classification mobile app" class="project-card__image">
                         <div class="project-card__info">
                             <h5>Deep Learning and Image Classification</h5>
                             <p>October 2021</p>
@@ -167,27 +161,24 @@
                         <p class="project-card__desc">Developed a mobile app using a Convolutional Neural Network for image classification, enabling accurate image
                             description through training and reference to parent classes. The process involves training a classification
                             model by providing a variety of images that the user’s own image can reference to.</p>
-                        <button class="btn">View</button>
-                    </div>
+                        </div>
                     <div class="project-card">
-                        <img src="assets/proj2.png" alt="Music Platform" class="project-card__image">
+                        <img src="assets/proj2.png" alt="MunchedUp food delivery website" class="project-card__image">
                         <div class="project-card__info">
                             <h5>MunchedUp</h5>
                             <p>March 2021</p>
                         </div>
                         <p class="project-card__desc">Developed a university-based food delivery website with a focus on security and data protection, addressing
-                            XSS, SSL, and SQL vulnerabilities, utilizing WAMP servers, cPanel, and GoDaddy..</p>
-                        <button class="btn">View Live Demo</button>
+                            XSS, SSL, and SQL vulnerabilities, utilizing WAMP servers, cPanel, and GoDaddy.</p>
                     </div>
                     <div class="project-card">
-                        <img src="assets/item-8.png" alt="Jobs Platform" class="project-card__image">
+                        <div class="project-card__image project-card__image--placeholder" role="img" aria-label="Project preview coming soon"><i class="ri-shopping-bag-3-line"></i></div>
                         <div class="project-card__info">
                             <h5>Sandbox Shoe Store</h5>
                             <p>August 2023</p>
                         </div>
                         <p class="project-card__desc"> ASP.NET MVC application with a surrogate key system for organizing products, MDF for database tables, and PHP for server-side tasks. 
-                            It’s designed as a simple, structured environment to test e-commerce features like product management and customer transactions..</p>
-                        <button class="btn">View Live Demo</button>
+                            It's designed as a simple, structured environment to test e-commerce features like product management and customer transactions.</p>
                     </div>
                 </div>
 
@@ -197,7 +188,7 @@
 
     </section>
 
-    <section class="career">
+    <section class="career" id="about">
         <div class="career__jobs">
             <h3>Work Experience</h3>
             <div class="job">
@@ -230,25 +221,23 @@
             <h3>Education</h3>
             <div class="award">
                 <div>
-                    <img class="job__logo" src="https://media.licdn.com/dms/image/v2/C560BAQGMFtDxwGNUwA/company-logo_200_200/company-logo_200_200/0/1643221525788/cal_poly_pomona_logo?e=1744848000&v=beta&t=LAdLC2f6zago9_GuRkt-6BKyvQWXZHluhHsncLxLpyo" 
-                    alt="CPP Logo BW">
+                    <i class="ri-graduation-cap-line edu__icon"></i>
                     <div class="award__info">
-                        <h5>Masters of Business Adminstration - <span>Cal Poly Pomona</span></h5>
+                        <h5>Master of Business Administration - <span>Cal Poly Pomona</span></h5>
                         <p>January 2022 - December 2023</p>
                     </div>
                 </div>
-                <a href="#"><i class="ri-external-link-line"></i></a>
+                
             </div>
             <div class="award">
                 <div>
-                    <img class="job__logo" src="https://media.licdn.com/dms/image/v2/C560BAQGMFtDxwGNUwA/company-logo_200_200/company-logo_200_200/0/1643221525788/cal_poly_pomona_logo?e=1744848000&v=beta&t=LAdLC2f6zago9_GuRkt-6BKyvQWXZHluhHsncLxLpyo" 
-                     alt="CPP Logo BW">
+                    <i class="ri-graduation-cap-line edu__icon"></i>
                     <div class="award__info">
                         <h5>Computer Information Systems - <span>Cal Poly Pomona</span></h5>
                         <p>August 2017 - December 2021</p>
                     </div>
                 </div>
-                <a href="#"><i class="ri-external-link-line"></i></a>
+                
             </div>
         </div>
 
@@ -258,17 +247,19 @@
         <h5>Looking for more?</h5>
         <h2>Find me on LinkedIn!</h2>
      
-        <a href="https://www.linkedin.com/in/axmariscal/"><button class="btn">View</button></a>    </section>
+        <a href="https://www.linkedin.com/in/axmariscal/"><button class="btn">View</button></a>
+    </section>
+
     <footer class="footer">
         <div class="footer__brand">
-            <a href="#">MARISCAL</a>
-            <p>© 2024 Alejandro Mariscal.</p>
+            <a href="#home">MARISCAL</a>
+            <p>© <span id="year">2025</span> Alejandro Mariscal.</p>
         </div>
         <div class="footer__links">
-            <a href="#">Home</a>
-            <a href="#">Projects</a>
-            <a href="#">Skills</a>
-            <a href="#">About</a>
+            <a href="#home">Home</a>
+            <a href="#projects">Projects</a>
+            <a href="#skills">Skills</a>
+            <a href="#about">About</a>
         </div>
     </footer>
 
