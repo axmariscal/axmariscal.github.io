@@ -1464,3 +1464,29 @@ body.dark-mode .case a.case__back{ color: var(--pink); }
 @media screen and (max-width: 768px) {
     .hero__intro h1{ font-size: 40px; line-height: 44px; letter-spacing: -1px; }
 }
+
+
+/* Project previews: consistent 16:10 frames, sharper crops */
+.project-card__image{
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top center;
+}
+
+.project-card__stat{
+    font-size: 12px;
+    font-weight: 600;
+    color: #1f2937;
+    margin: -14px 0 18px;
+}
+
+body.dark-mode .project-card__stat{
+    color: var(--pink);
+}
+
+@media screen and (max-width: 768px) {
+    .project-card__image{
+        height: auto;
+    }
+}
