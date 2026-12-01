@@ -2,12 +2,15 @@
 <html lang="en">
 
 <head>
+    <!-- Google Tag Manager: paste your container snippet here once you have a GTM ID. Click events are already pushed to window.dataLayer. -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.2.0/remixicon.min.css">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link rel="icon" type="image/png" href="assets/favicon-96x96.png" sizes="96x96" />
     <link rel="shortcut icon" href="assets/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+    <link rel="manifest" href="assets/site.webmanifest" />
     <meta name="theme-color" content="#0b0b10">
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
@@ -18,15 +21,17 @@
 <body>
     <script>try{if(localStorage.getItem('theme')!=='light')document.body.classList.add('dark-mode')}catch(e){document.body.classList.add('dark-mode')}</script>
 
+    <a class="skip-link" href="#main">Skip to content</a>
+
     <nav class="navbar">
         <a href="index.html" class="navbar__logo"><i class="ri-code-s-slash-line"></i>MARISCAL</a>
         <div class="navbar__actions">
             <a href="index.html#projects" class="navbar__link">All projects</a>
-            <a href="mailto:axmariscal@me.com"><button class="btn">Contact</button></a>
+            <a href="mailto:axmariscal@me.com" data-track="email_click"><button class="btn">Contact</button></a>
         </div>
     </nav>
 
-    <main class="case">
+    <main class="case" id="main">
         <a href="index.html#projects" class="case__back">&larr; Back to projects</a>
         <h1>ASI Cal Poly Pomona Website Redesign</h1>
         <p class="case__meta">Web Developer (part-time), Associated Students, Inc. &middot; October 2020 &ndash; January 2024 &middot; WordPress, Figma, REST API</p>
@@ -54,7 +59,7 @@
         <p>The redesigned site is live and in use by the campus community. After launch, traffic grew by roughly 34% year over year.</p>
 
         <div class="case__actions">
-            <a href="https://asi.cpp.edu"><button class="btn">Visit asi.cpp.edu</button></a>
+            <a href="https://asi.cpp.edu" data-track="live_site_click"><button class="btn">Visit asi.cpp.edu</button></a>
         </div>
     </main>
 
@@ -66,7 +71,7 @@
         <div class="footer__links">
             <button id="dmToggle" class="btn theme-toggle" aria-label="Toggle dark mode"><i class="ri-contrast-2-line"></i></button>
             <a href="index.html">Home</a>
-            <a href="mailto:axmariscal@me.com">Contact</a>
+            <a href="mailto:axmariscal@me.com" data-track="email_click">Contact</a>
         </div>
     </footer>
 

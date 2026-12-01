@@ -2,9 +2,11 @@
 <html lang="en">
 
 <head>
+    <!-- Google Tag Manager: paste your container snippet here once you have a GTM ID. Click events are already pushed to window.dataLayer. -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.2.0/remixicon.min.css">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link rel="icon" type="image/png" href="assets/favicon-96x96.png" sizes="96x96" />
     <link rel="shortcut icon" href="assets/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
@@ -18,6 +20,34 @@
     <meta property="og:image" content="https://axmariscal.com/assets/ASIRedesign.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#0b0b10">
+    <link rel="canonical" href="https://axmariscal.com/">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Alejandro Mariscal",
+  "url": "https://axmariscal.com/",
+  "jobTitle": "Web & GTM Engineer",
+  "description": "Web and GTM engineer building WordPress sites, tracking, and integrations for healthcare marketing.",
+  "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "California State Polytechnic University, Pomona"
+  },
+  "knowsAbout": [
+    "WordPress",
+    "Google Tag Manager",
+    "GA4",
+    "Salesforce",
+    "Oracle Eloqua",
+    "Web accessibility",
+    "AI agents"
+  ],
+  "sameAs": [
+    "https://www.linkedin.com/in/axmariscal/",
+    "https://github.com/axmariscal"
+  ]
+}
+    </script>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 
@@ -26,6 +56,8 @@
 
 <body>
     <script>try{if(localStorage.getItem('theme')!=='light')document.body.classList.add('dark-mode')}catch(e){document.body.classList.add('dark-mode')}</script>
+
+    <a class="skip-link" href="#main">Skip to content</a>
 
     <nav class="navbar">
 
@@ -44,6 +76,7 @@
             <a href="#projects" class="navbar__link">Projects</a>
             <a href="#skills" class="navbar__link">Skills</a>
             <a href="#about" class="navbar__link">About</a>
+            <a href="#experience" class="navbar__link">Experience</a>
         </div>
 
         <div class="navbar__actions">
@@ -52,11 +85,13 @@
                 <span>Los Angeles - </span>
                 <span id="time"></span>
             </div>
-            <a href="mailto:axmariscal@me.com"><button class="btn">Contact</button></a>
+            <a href="mailto:axmariscal@me.com" data-track="email_click"><button class="btn">Contact</button></a>
             
         </div>
 
     </nav>
+
+    <main id="main">
 
     <section class="hero" id="home">
 
@@ -67,8 +102,8 @@
             <p>WordPress development, GTM and GA4 tracking, Salesforce and Eloqua integrations, and AI agents with a human in the loop.</p>
             <div class="hero__actions">
                 <a href="#projects"><button class="btn">View Work</button></a>
-                <a href="assets/Alejandro-Mariscal-Resume.pdf" download><button class="btn btn--secondary">Download Resume</button></a>
-                <a href="mailto:axmariscal@me.com"><button class="btn btn--secondary">Contact</button></a>
+                <a href="assets/Alejandro-Mariscal-Resume.pdf" download data-track="resume_download"><button class="btn btn--secondary">Download Resume</button></a>
+                <a href="mailto:axmariscal@me.com" data-track="email_click"><button class="btn btn--secondary">Contact</button></a>
             </div>
             <div id="timezone" style="visibility: hidden;"></div>
             <div id="utc-offset" style="visibility: hidden;"></div>
@@ -79,9 +114,9 @@
         </div>
 
         <div class="hero__socials">
-            <a href="https://www.linkedin.com/in/axmariscal/" aria-label="LinkedIn"><i class="ri-linkedin-box-line"></i></a>
-            <a href="https://github.com/axmariscal" aria-label="GitHub"><i class="ri-github-line"></i></a>
-            <a href="mailto:axmariscal@me.com" aria-label="Email"><i class="ri-mail-line"></i></a>
+            <a href="https://www.linkedin.com/in/axmariscal/" aria-label="LinkedIn" data-track="linkedin_click"><i class="ri-linkedin-box-line"></i></a>
+            <a href="https://github.com/axmariscal" aria-label="GitHub" data-track="github_click"><i class="ri-github-line"></i></a>
+            <a href="mailto:axmariscal@me.com" aria-label="Email" data-track="email_click"><i class="ri-mail-line"></i></a>
         </div>
 
     </section>
@@ -114,8 +149,8 @@
                 Eloqua and Salesforce integrations, and AI-assisted workflows.</p>
 
             <div class="skills__actions">
-                <a href="mailto:axmariscal@me.com"><button class="btn">Work With Me</button></a>
-                <a href="https://www.linkedin.com/in/axmariscal/"><button class="btn btn--secondary">Message on LinkedIn</button></a>
+                <a href="mailto:axmariscal@me.com" data-track="email_click"><button class="btn">Work With Me</button></a>
+                <a href="https://www.linkedin.com/in/axmariscal/" data-track="linkedin_click"><button class="btn btn--secondary">Message on LinkedIn</button></a>
             </div>
         </div>
 
@@ -127,8 +162,8 @@
             </div>
             <i class="ri-bar-chart-box-line"></i>
             <div class="skill__info">
-                <h5>100s</h5>
-                <p>Client Accounts Tracked</p>
+                <h5>100+</h5>
+                <p>Healthcare Clients</p>
             </div>
             <div class="skill__info">
                 <h5>100+</h5>
@@ -173,7 +208,7 @@
                         <p class="project-card__desc">Led the redesign and rebuild of a 100+ page WordPress site with a custom theme, bespoke components,
                             Figma wireframes, REST API integrations, and site-wide WCAG 2.x accessibility.</p>
                         <p class="project-card__stat">~34% year-over-year traffic growth after launch</p>
-                        <a href="asi.html"><button class="btn">Case Study</button></a>
+                        <a href="asi.html" data-track="case_study_click"><button class="btn">Case Study</button></a>
                     </div>
                     <div class="project-card">
                         <img src="assets/proj-per.jpg" alt="Performance Elite Running homepage" class="project-card__image">
@@ -184,7 +219,7 @@
                         <p class="project-card__desc">Website for a post-collegiate running club. Started on WordPress, then migrated to Wix and
                             redesigned for mobile. I run and maintain it, including analytics and event promotion.</p>
                         <p class="project-card__stat">806 sessions &amp; 1,698 page views (Jul–Nov 2026); bounce rate down from 64% to 39%</p>
-                        <a href="https://performanceeliterunning.com"><button class="btn">Visit Site</button></a>
+                        <a href="per.html" data-track="case_study_click"><button class="btn">Case Study</button></a>
                     </div>
                     <div class="project-card">
                         <img src="assets/proj-bloom.jpg" alt="Why Not Bloom community website" class="project-card__image">
@@ -194,7 +229,7 @@
                         </div>
                         <p class="project-card__desc">Community information hub for Bloomington, California. Hand-coded HTML, CSS and JavaScript,
                             hosted and managed through Porkbun, with a timeline, FAQ, document library and event updates.</p>
-                        <a href="https://whynotbloom.org"><button class="btn">Visit Site</button></a>
+                        <a href="bloom.html" data-track="case_study_click"><button class="btn">Case Study</button></a>
                     </div>
                 </div>
 
@@ -271,7 +306,7 @@
                     </div>
                 </div>
             </div>
-            <p class="career__resume"><a href="assets/Alejandro-Mariscal-Resume.pdf" download><i class="ri-download-2-line"></i> Download full resume (PDF)</a></p>
+            <p class="career__resume"><a href="assets/Alejandro-Mariscal-Resume.pdf" download data-track="resume_download"><i class="ri-download-2-line"></i> Download full resume (PDF)</a></p>
         </div>
 
     </section>
@@ -280,8 +315,10 @@
         <h5>Looking for more?</h5>
         <h2>Find me on LinkedIn!</h2>
      
-        <a href="https://www.linkedin.com/in/axmariscal/"><button class="btn">View</button></a>
+        <a href="https://www.linkedin.com/in/axmariscal/" data-track="linkedin_click"><button class="btn">View</button></a>
     </section>
+
+    </main>
 
     <footer class="footer">
         <div class="footer__brand">
@@ -294,6 +331,7 @@
             <a href="#projects">Projects</a>
             <a href="#skills">Skills</a>
             <a href="#about">About</a>
+            <a href="#experience">Experience</a>
         </div>
     </footer>
 

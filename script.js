@@ -71,3 +71,52 @@ function updateTime() {
 
   timeElement.textContent = timeString;
 }
+/* ---------- Analytics: push click events to the dataLayer (GTM-ready) ---------- */
+window.dataLayer = window.dataLayer || [];
+document.addEventListener("click", function (e) {
+  var link = e.target.closest ? e.target.closest("a[data-track]") : null;
+  if (!link) return;
+  window.dataLayer.push({
+    event: "portfolio_click",
+    click_type: link.getAttribute("data-track"),
+    link_url: link.href,
+    link_text: (link.textContent || "").trim().slice(0, 60)
+  });
+});
+
+/* ---------- Nav highlight and scroll reveal ---------- */
+document.addEventListener("DOMContentLoaded", function () {
+  if (!("IntersectionObserver" in window)) return;
+
+  // Highlight the nav link for the section currently in view
+  var navLinks = document.querySelectorAll('.navbar__link[href^="#"], .footer__links a[href^="#"]');
+  if (navLinks.length) {
+    var sections = ["home", "projects", "skills", "about", "experience"]
+      .map(function (id) { return document.getElementById(id); })
+      .filter(Boolean);
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach(function (a) {
+          a.classList.toggle("active", a.getAttribute("href") === "#" + entry.target.id);
+        });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    sections.forEach(function (s) { spy.observe(s); });
+  }
+
+  // Fade sections in as they scroll into view (skipped for reduced motion)
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var reveal = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        reveal.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll(".about, .tools, .skills, .showcase, .career, .contact").forEach(function (el) {
+    el.classList.add("reveal");
+    reveal.observe(el);
+  });
+});
