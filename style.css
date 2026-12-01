@@ -434,7 +434,7 @@ body.dark-mode .navbar__hamburger span {
 
 .project-card{
     position: relative;
-    width: 25%;
+    width: calc((100% - 40px) / 3);
     min-height: 420px;
     padding: 20px 20px 70px;
     background: #fff;
