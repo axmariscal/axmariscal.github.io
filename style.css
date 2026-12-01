@@ -316,7 +316,7 @@ body.dark-mode .navbar__hamburger span {
 
 .skills__stats{
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .skills__stats i{
@@ -435,8 +435,8 @@ body.dark-mode .navbar__hamburger span {
 .project-card{
     position: relative;
     width: 25%;
-    height: 420px;
-    padding: 20px;
+    min-height: 420px;
+    padding: 20px 20px 70px;
     background: #fff;
     border-radius: 10px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
@@ -520,7 +520,7 @@ html{
 .career{
     padding: 60px 60px 80px;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 100px;
 }
 
@@ -687,6 +687,10 @@ html{
 
     .skills__stats i{
         font-size: 50px;
+    }
+
+    .project-card{
+        min-height: 0;
     }
 
     .skill__info h5{
@@ -884,11 +888,11 @@ html{
 
     .project-card{
         width: 100%;
-        height: 500px;
+        min-height: 0;
     }
 
     .project-card__image{
-        height: 300px;
+        height: 200px;
     }
 
     .career h3{
@@ -1039,5 +1043,33 @@ body.dark-mode a{
     .about,
     .tools{
         padding: 30px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .skills__stats{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .skills__stats i{
+        display: none;
+    }
+
+    .skill__info{
+        border-radius: 10px;
+    }
+
+    .skill__info p{
+        width: 100%;
+    }
+
+    .project-card__info{
+        flex-wrap: wrap;
+    }
+
+    .category__desc{
+        flex-direction: column;
+        align-items: flex-start;
     }
 }
