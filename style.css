@@ -910,15 +910,38 @@ html{
 /* About, tools, case study */
 .about,
 .tools{
-    padding: 40px 60px;
-    max-width: 1100px;
+    padding: 60px;
+}
+
+.about{
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    column-gap: 40px;
+    align-items: start;
+}
+
+.about h3{
+    grid-column: 1;
+    grid-row: 1 / span 2;
+}
+
+.about p{
+    grid-column: 2;
 }
 
 .about h3,
 .tools h3{
     font-size: 30px;
     font-weight: 400;
-    margin-bottom: 16px;
+    margin-bottom: 20px;
+}
+
+.tools{
+    background: #e5e7eb;
+}
+
+body.dark-mode .tools{
+    background: #1a1a1a;
 }
 
 .about p{
@@ -935,14 +958,30 @@ body.dark-mode .about p{
 
 .tools__groups{
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 24px;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.tools__group{
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+body.dark-mode .tools__group{
+    background: #1f2937;
+}
+
+body.dark-mode .chips li{
+    background: #374151;
+    color: #fff;
 }
 
 .tools__group h4{
     font-size: 14px;
     font-weight: 600;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
 }
 
 .chips{
@@ -1042,7 +1081,11 @@ body.dark-mode a{
 @media screen and (max-width: 992px) {
     .about,
     .tools{
-        padding: 30px;
+        padding: 50px 30px;
+    }
+
+    .about{
+        display: block;
     }
 }
 
