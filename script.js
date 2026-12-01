@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded", function() {
       body.classList.add("dark-mode");
   }
 
-  dmToggle.addEventListener("click", function() {
+  if (dmToggle) dmToggle.addEventListener("click", function() {
       body.classList.toggle("dark-mode");
       localStorage.setItem("theme", body.classList.contains("dark-mode") ? "dark" : "light");
   });
@@ -22,17 +22,17 @@ document.addEventListener("DOMContentLoaded", function() {
   const hamburger = document.querySelector('.navbar__hamburger');
   const menu = document.querySelector('.navbar__menu');
   
-  hamburger.addEventListener('click', function() {
+  if (hamburger && menu) hamburger.addEventListener('click', function() {
       hamburger.classList.toggle('active');
       menu.classList.toggle('active');
       document.body.classList.toggle('menu-open');
   });
 
-  hamburger.addEventListener('keydown', function(e) {
+  if (hamburger) hamburger.addEventListener('keydown', function(e) {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hamburger.click(); }
   });
 
-  menu.querySelectorAll('a').forEach(function(link) {
+  if (menu) menu.querySelectorAll('a').forEach(function(link) {
       link.addEventListener('click', function() {
           hamburger.classList.remove('active');
           menu.classList.remove('active');
@@ -41,7 +41,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
   // Close menu when clicking outside
   document.addEventListener('click', function(e) {
-      if (!menu.contains(e.target) && !hamburger.contains(e.target)) {
+      if (menu && hamburger && !menu.contains(e.target) && !hamburger.contains(e.target)) {
           hamburger.classList.remove('active');
           menu.classList.remove('active');
           document.body.classList.remove('menu-open');
@@ -52,6 +52,7 @@ document.addEventListener("DOMContentLoaded", function() {
 function updateTimezone() {
   const timezoneElement = document.getElementById("timezone");
   const utcOffsetElement = document.getElementById("utc-offset");
+  if (!timezoneElement || !utcOffsetElement) return;
 
   const now = new Date();
   const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -63,6 +64,7 @@ function updateTimezone() {
 
 function updateTime() {
   const timeElement = document.getElementById("time");
+  if (!timeElement) return;
   const now = new Date();
   const timeString = now.toLocaleTimeString('en-US', { timeZone: 'America/Los_Angeles' });
 

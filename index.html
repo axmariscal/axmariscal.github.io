@@ -6,19 +6,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.2.0/remixicon.min.css">
     <link rel="icon" type="image/png" href="assets/favicon-96x96.png" sizes="96x96" />
-    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link rel="shortcut icon" href="assets/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-title" content="MyWebSite" />
     <link rel="manifest" href="assets/site.webmanifest" />
-    <meta name="description" content="Alejandro Mariscal: Web and MarTech engineer in Los Angeles. WordPress, GTM and GA4 tracking, CRM integrations, and AI agents.">
-    <meta property="og:title" content="Alejandro Mariscal | Web & MarTech Engineer">
+    <meta name="description" content="Alejandro Mariscal: Web and GTM engineer in Southern California. WordPress, GTM and GA4 tracking, CRM integrations, and AI agents.">
+    <meta property="og:title" content="Alejandro Mariscal | Web & GTM Engineer">
     <meta property="og:description" content="WordPress, GTM and GA4 tracking, CRM integrations, and AI agents.">
-    <meta property="og:image" content="https://axmariscal.com/assets/ASIRedesign.png">
+    <meta property="og:image" content="https://axmariscal.com/assets/ASIRedesign.jpg">
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 
-    <title>Alejandro Mariscal | Web & MarTech Engineer</title>
+    <title>Alejandro Mariscal | Web & GTM Engineer</title>
 </head>
 
 <body>
@@ -56,20 +55,22 @@
 
     <section class="hero" id="home">
 
-        <div class="hero__content">
-            <img src="assets/profile.png" alt="Portrait of Alejandro Mariscal" class="hero__image">
-            <h2>Hello. I am Alejandro Mariscal!</h2>
+        <div class="hero__intro">
+            <p class="hero__eyebrow">Web &amp; GTM Engineer · Southern California</p>
+            <h1>Alejandro Mariscal</h1>
+            <h3>I build and measure websites for healthcare marketing.</h3>
+            <p>WordPress development, GTM and GA4 tracking, Salesforce and Eloqua integrations, and AI agents with a human in the loop.</p>
+            <div class="hero__actions">
+                <a href="#projects"><button class="btn">View Work</button></a>
+                <a href="assets/Alejandro-Mariscal-Resume.pdf" download><button class="btn btn--secondary">Download Resume</button></a>
+                <a href="mailto:axmariscal@me.com"><button class="btn btn--secondary">Contact</button></a>
+            </div>
+            <div id="timezone" style="visibility: hidden;"></div>
+            <div id="utc-offset" style="visibility: hidden;"></div>
         </div>
 
-        <div class="hero__intro">
-            <h3>Web &amp; MarTech Engineer Based in Los Angeles</h3>
-            <p>WordPress, GTM and GA4 tracking, CRM integrations, and AI agents for healthcare marketing.</p>
-            <div class="hero__actions">
-                <button id="dmToggle" class="btn">Toggle Dark Mode</button>
-                <a href="#projects"><button class="btn btn--secondary">See My Portfolio</button></a>
-            </div>
-            <div id ="timezone" style = "visibility: hidden;"></div>
-            <div id="utc-offset" style = "visibility: hidden;"></div>
+        <div class="hero__content">
+            <img src="assets/profile.jpg" alt="Portrait of Alejandro Mariscal" class="hero__image" width="320" height="320">
         </div>
 
         <div class="hero__socials">
@@ -78,6 +79,26 @@
             <a href="mailto:axmariscal@me.com" aria-label="Email"><i class="ri-mail-line"></i></a>
         </div>
 
+    </section>
+
+    <section class="about" id="about">
+        <h3>About</h3>
+        <p>I'm a web and GTM engineer with five-plus years in healthcare marketing. I build WordPress sites, implement and QA
+            tag management and analytics across hundreds of client accounts, and connect forms and webhooks to Eloqua and
+            Salesforce so lead data stays accurate. I'm increasingly building AI-assisted workflows that keep a person
+            approving the results.</p>
+        <p>I have a BS in Computer Information Systems and an MBA from Cal Poly Pomona, and I'm bilingual in Spanish.
+            I'm looking for web, marketing engineering, and GTM roles where tracking, CMS work, and automation meet.</p>
+    </section>
+
+    <section class="tools" id="tools">
+        <h3>Tools &amp; Technologies</h3>
+        <div class="tools__groups">
+            <div class="tools__group"><h4>Web &amp; CMS</h4><ul class="chips"><li>WordPress</li><li>ACF</li><li>PHP</li><li>JavaScript</li><li>HTML/CSS</li><li>WCAG</li><li>Figma</li></ul></div>
+            <div class="tools__group"><h4>Tracking &amp; SEO</h4><ul class="chips"><li>Google Tag Manager</li><li>GA4</li><li>Piwik</li><li>OneTrust</li><li>Core Web Vitals</li><li>SEO</li></ul></div>
+            <div class="tools__group"><h4>Revenue Stack</h4><ul class="chips"><li>Salesforce</li><li>Oracle Eloqua</li><li>Adobe Workfront</li><li>Webhooks</li><li>REST APIs</li></ul></div>
+            <div class="tools__group"><h4>AI &amp; Engineering</h4><ul class="chips"><li>Claude API</li><li>OpenAI API</li><li>MCP</li><li>Python</li><li>Node.js</li><li>C#/.NET</li><li>Git</li></ul></div>
+        </div>
     </section>
 
     <section class="skills" id="skills">
@@ -140,7 +161,7 @@
 
                 <div class="category__projects">
                     <div class="project-card">
-                        <img src="assets/ASIRedesign.png" alt="ASI Cal Poly Pomona website homepage" class="project-card__image">
+                        <img src="assets/ASIRedesign.jpg" alt="ASI Cal Poly Pomona website homepage" class="project-card__image">
                         <div class="project-card__info">
                             <h5>ASI Cal Poly Pomona Redesign</h5>
                             <p>2020 – 2024</p>
@@ -150,10 +171,10 @@
                             designed Figma wireframes, and coding bespoke components to enhance functionality. 
                             Collaborated across departments to streamline workflows, 
                             facilitated team progress in weekly meetings, and mentored new developers on best practices.</p>
-                            <a href="https://asi.cpp.edu"><button class="btn">View</button></a>
+                            <a href="asi.html"><button class="btn">Case Study</button></a>
                     </div>
                     <div class="project-card">
-                        <img src="assets/proj1.png" alt="Image classification mobile app" class="project-card__image">
+                        <img src="assets/proj1.jpg" alt="Image classification mobile app" class="project-card__image">
                         <div class="project-card__info">
                             <h5>Deep Learning and Image Classification</h5>
                             <p>October 2021</p>
@@ -163,7 +184,7 @@
                             model by providing a variety of images that the user’s own image can reference to.</p>
                         </div>
                     <div class="project-card">
-                        <img src="assets/proj2.png" alt="MunchedUp food delivery website" class="project-card__image">
+                        <img src="assets/proj2.jpg" alt="MunchedUp food delivery website" class="project-card__image">
                         <div class="project-card__info">
                             <h5>MunchedUp</h5>
                             <p>March 2021</p>
@@ -188,7 +209,7 @@
 
     </section>
 
-    <section class="career" id="about">
+    <section class="career" id="experience">
         <div class="career__jobs">
             <h3>Work Experience</h3>
             <div class="job">
@@ -256,6 +277,7 @@
             <p>© <span id="year">2025</span> Alejandro Mariscal.</p>
         </div>
         <div class="footer__links">
+            <button id="dmToggle" class="btn theme-toggle" aria-label="Toggle dark mode"><i class="ri-contrast-2-line"></i></button>
             <a href="#home">Home</a>
             <a href="#projects">Projects</a>
             <a href="#skills">Skills</a>
