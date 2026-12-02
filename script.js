@@ -98,7 +98,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // Highlight the nav link for the section currently in view
   var navLinks = document.querySelectorAll('.navbar__link[href^="#"], .footer__links a[href^="#"]');
   if (navLinks.length) {
-    var sections = ["home", "projects", "about", "tools", "experience"]
+    var sections = ["home", "about", "projects", "experience", "tools"]
       .map(function (id) { return document.getElementById(id); })
       .filter(Boolean);
     var spy = new IntersectionObserver(function (entries) {
