@@ -22,30 +22,37 @@ document.addEventListener("DOMContentLoaded", function() {
 
   const hamburger = document.querySelector('.navbar__hamburger');
   const menu = document.querySelector('.navbar__menu');
-  
-  if (hamburger && menu) hamburger.addEventListener('click', function() {
-      hamburger.classList.toggle('active');
-      menu.classList.toggle('active');
-      document.body.classList.toggle('menu-open');
-  });
 
-  if (hamburger) hamburger.addEventListener('keydown', function(e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hamburger.click(); }
+  function closeMenu() {
+    if (!hamburger || !menu) return;
+    hamburger.classList.remove('active');
+    menu.classList.remove('active');
+    hamburger.setAttribute('aria-expanded', 'false');
+    hamburger.setAttribute('aria-label', 'Open navigation menu');
+    document.body.classList.remove('menu-open');
+  }
+
+  if (hamburger && menu) hamburger.addEventListener('click', function() {
+      const isOpen = hamburger.getAttribute('aria-expanded') === 'true';
+      hamburger.classList.toggle('active', !isOpen);
+      menu.classList.toggle('active', !isOpen);
+      hamburger.setAttribute('aria-expanded', String(!isOpen));
+      hamburger.setAttribute('aria-label', isOpen ? 'Open navigation menu' : 'Close navigation menu');
+      document.body.classList.toggle('menu-open', !isOpen);
   });
 
   if (menu) menu.querySelectorAll('a').forEach(function(link) {
-      link.addEventListener('click', function() {
-          hamburger.classList.remove('active');
-          menu.classList.remove('active');
-      });
+      link.addEventListener('click', closeMenu);
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeMenu();
   });
 
   // Close menu when clicking outside
   document.addEventListener('click', function(e) {
       if (menu && hamburger && !menu.contains(e.target) && !hamburger.contains(e.target)) {
-          hamburger.classList.remove('active');
-          menu.classList.remove('active');
-          document.body.classList.remove('menu-open');
+          closeMenu();
       }
   });
 });
@@ -91,7 +98,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // Highlight the nav link for the section currently in view
   var navLinks = document.querySelectorAll('.navbar__link[href^="#"], .footer__links a[href^="#"]');
   if (navLinks.length) {
-    var sections = ["home", "projects", "skills", "about", "experience"]
+    var sections = ["home", "projects", "tools", "about", "experience"]
       .map(function (id) { return document.getElementById(id); })
       .filter(Boolean);
     var spy = new IntersectionObserver(function (entries) {

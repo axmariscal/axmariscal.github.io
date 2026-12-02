@@ -172,6 +172,8 @@ body.dark-mode .navbar__hamburger span {
     gap: 6px;
     cursor: pointer;
     padding: 10px;
+    border: 0;
+    background: transparent;
 }
 
 .navbar__hamburger span {
@@ -475,6 +477,7 @@ body.dark-mode .navbar__hamburger span {
 
 html{
     scroll-behavior: smooth;
+    overflow-x: clip;
 }
 
 .project-card__info{
@@ -843,14 +846,16 @@ body.dark-mode .career__resume a{
     .navbar__menu {
         position: fixed;
         top: 0;
-        right: -100%;
+        right: 0;
         height: 100vh;
-        width: 250px;
+        width: min(250px, 100vw);
         background: #fff;
         flex-direction: column;
         align-items: center;
         padding: 80px 20px;
-        transition: right 0.3s ease;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
         z-index: 100;
     }
 
@@ -859,8 +864,11 @@ body.dark-mode .career__resume a{
     }
 
     .navbar__menu.active {
-        right: 0;
+        opacity: 1;
+        visibility: visible;
     }
+
+    body.menu-open{ overflow: hidden; }
 
     .navbar__hamburger.active span:nth-child(1) {
         transform: rotate(45deg) translate(8px, 8px);
@@ -945,6 +953,12 @@ body.dark-mode .career__resume a{
     .footer{
         flex-direction: column-reverse;
         gap: 16px;
+    }
+    .footer__links{
+        max-width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px 16px;
     }
 
 
@@ -1276,9 +1290,15 @@ body.dark-mode .job__info .job__company{
     }
 }
 
+@media screen and (max-width: 500px) {
+    .tools__groups{
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
 
 /* =========================================================
-   Neon pink dark theme (default). Light theme = no class.
+   Refined dark theme (default). Light theme = no class.
    ========================================================= */
 body.dark-mode{
     --bg: #0b0b10;
@@ -1288,10 +1308,10 @@ body.dark-mode{
     --line: #2a2a3d;
     --text: #f5f5f7;
     --muted: #a6a6ba;
-    --pink: #ff2d95;
-    --pink-soft: rgba(255, 45, 149, 0.14);
-    --pink-line: rgba(255, 45, 149, 0.4);
-    --glow: 0 0 24px rgba(255, 45, 149, 0.45);
+    --pink: #e4a0b5;
+    --pink-soft: rgba(228, 160, 181, 0.1);
+    --pink-line: rgba(228, 160, 181, 0.24);
+    --glow: 0 0 16px rgba(228, 160, 181, 0.12);
     background: var(--bg);
     color: var(--text);
 }
@@ -1306,7 +1326,7 @@ body.dark-mode .footer__links a:hover{ color: var(--pink); }
 body.dark-mode .navbar__logo i{ color: var(--pink); }
 body.dark-mode .navbar__menu{ background: var(--surface); }
 
-/* Buttons: neon pink primary, outlined secondary */
+/* Buttons: muted rose primary, restrained secondary */
 body.dark-mode .btn,
 body.dark-mode .project-card .btn,
 body.dark-mode .contact .btn,
@@ -1344,16 +1364,16 @@ body.dark-mode .project-card .btn{ border-radius: 16px 0 10px 0; border: none; }
 /* Hero */
 body.dark-mode .hero{
     background:
-        radial-gradient(circle at 78% 45%, rgba(255, 45, 149, 0.20), transparent 50%),
-        radial-gradient(circle at 10% 90%, rgba(120, 60, 255, 0.10), transparent 45%);
+        radial-gradient(circle at 78% 45%, rgba(228, 160, 181, 0.09), transparent 50%),
+        radial-gradient(circle at 10% 90%, rgba(120, 60, 255, 0.04), transparent 45%);
 }
 body.dark-mode .hero__eyebrow{ color: var(--pink); }
 body.dark-mode .hero__intro h1{ color: #fff; }
 body.dark-mode .hero__intro h3{ color: var(--text); }
 body.dark-mode .hero__intro p{ color: var(--muted); }
 body.dark-mode .hero__image{
-    border: 2px solid var(--pink);
-    box-shadow: 0 0 40px rgba(255, 45, 149, 0.4), 0 0 120px rgba(255, 45, 149, 0.15);
+    border: 1px solid var(--line);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
 }
 body.dark-mode .hero__socials a{
     border-color: var(--line);
@@ -1408,9 +1428,9 @@ body.dark-mode .project-card{
     transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 body.dark-mode .project-card:hover{
-    transform: translateY(-6px);
+    transform: translateY(-3px);
     border-color: var(--pink);
-    box-shadow: 0 0 30px rgba(255, 45, 149, 0.25);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
 }
 body.dark-mode .project-card__image{ border-color: var(--line); }
 body.dark-mode .project-card__info h5{ color: #fff; }
@@ -1450,6 +1470,131 @@ body.dark-mode .case__image{ border-color: var(--line); }
 body.dark-mode .case__back{ color: var(--pink); }
 body.dark-mode .case a.case__back{ color: var(--pink); }
 
+body.dark-mode .case__facts{
+    border-color: var(--line);
+}
+body.dark-mode .case__facts dt,
+body.dark-mode .case__figure figcaption{
+    color: var(--muted);
+}
+body.dark-mode .case__facts dd{
+    color: var(--text);
+}
+
+/* Impact summary */
+.impact{
+    padding: 60px;
+    display: flex;
+    align-items: flex-start;
+    gap: 40px;
+}
+.impact__header{
+    width: 30%;
+}
+.impact__header h3{
+    font-size: 30px;
+    font-weight: 500;
+    letter-spacing: -0.5px;
+    margin-bottom: 10px;
+}
+.impact__header p{
+    color: #4b5563;
+    font-size: 14px;
+    line-height: 22px;
+}
+.impact__stats{
+    width: 70%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+.impact__stats .skill__info{
+    min-height: 126px;
+    padding: 20px 14px;
+    border-radius: 12px;
+}
+.impact__stats .skill__info h5{
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+.impact__stats .skill__info p{
+    width: 100%;
+    font-size: 13px;
+    line-height: 19px;
+}
+body.dark-mode .impact__header p{ color: var(--muted); }
+body.dark-mode .impact__stats .skill__info{
+    background: var(--surface);
+    border: 1px solid var(--line);
+}
+body.dark-mode .impact__stats .skill__info h5{ color: var(--pink); }
+body.dark-mode .impact__stats .skill__info p{ color: var(--muted); }
+
+/* Case-study metadata and image captions */
+.case__facts{
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    padding: 22px 0;
+    margin: 0 0 28px;
+    border-top: 1px solid #d1d5db;
+    border-bottom: 1px solid #d1d5db;
+}
+.case__facts div{ min-width: 0; }
+.case__facts dt{
+    margin-bottom: 6px;
+    color: #6b7280;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.case__facts dd{
+    font-size: 15px;
+    line-height: 22px;
+    font-weight: 500;
+}
+.case__figure{ margin: 0 0 30px; }
+.case__figure .case__image{ margin-bottom: 8px; }
+.case__figure figcaption{
+    color: #6b7280;
+    font-size: 13px;
+    line-height: 20px;
+}
+
+/* Consistent link-button layout */
+.btn{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    text-decoration: none;
+}
+.contact__actions{
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.contact__actions .btn{
+    padding: 9px 18px;
+}
+.contact__actions .btn--secondary{
+    color: #1f2937;
+    background: #fff;
+    border-color: #9ca3af;
+}
+body.dark-mode .contact__actions .btn--secondary{
+    background: transparent;
+    border-color: var(--line);
+    color: var(--text);
+}
+body.dark-mode .contact__actions .btn--secondary:hover{
+    border-color: var(--pink);
+    color: var(--pink);
+    box-shadow: none;
+}
+
 /* Typography: bigger, tighter display type (both themes) */
 .hero__intro h1{ font-size: 68px; line-height: 70px; letter-spacing: -1.5px; font-weight: 700; }
 .about h3,
@@ -1463,6 +1608,12 @@ body.dark-mode .case a.case__back{ color: var(--pink); }
 }
 @media screen and (max-width: 768px) {
     .hero__intro h1{ font-size: 40px; line-height: 44px; letter-spacing: -1px; }
+    .hero__image{ width: 240px; height: 240px; }
+    .impact{ padding: 50px 30px; flex-direction: column; gap: 24px; }
+    .impact__header,
+    .impact__stats{ width: 100%; }
+    .impact__stats{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .case__facts{ grid-template-columns: 1fr; gap: 14px; }
 }
 
 
@@ -1528,7 +1679,7 @@ body.dark-mode a:focus-visible,
 body.dark-mode button:focus-visible,
 body.dark-mode summary:focus-visible,
 body.dark-mode .navbar__hamburger:focus-visible{
-    outline-color: #ff2d95;
+    outline-color: var(--pink);
 }
 
 .navbar__link.active,
