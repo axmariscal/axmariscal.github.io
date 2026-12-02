@@ -8,7 +8,7 @@ Source for [axmariscal.com](https://axmariscal.com), a hand-coded portfolio for 
 - Remix Icon (CDN) and Roboto (Google Fonts)
 
 ## Structure
-- `index.html`: home page (hero, about, tools, impact, projects, experience, contact)
+- `index.html`: home page (hero, projects, about, tools, impact, experience, contact)
 - `asi.html`, `per.html`, `bloom.html`: project case studies
 - `style.css`: all styling; the dark theme with a restrained rose accent is the default and the light theme is the base
 - `script.js`: theme toggle, mobile menu, clock, scroll effects, analytics click events
